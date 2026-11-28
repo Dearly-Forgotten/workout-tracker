@@ -69,20 +69,19 @@ python3 -m http.server 8000
 
 `index.html`을 더블클릭해 `file://`로 열어도 동작한다(iOS는 로컬 파일 대신 GitHub Pages 사용).
 
-## GitHub Pages 배포 (아직 하지 않음)
+## 배포 (GitHub Pages)
+
+- 라이브: **https://dearly-forgotten.github.io/workout-tracker/**
+- 저장소: https://github.com/Dearly-Forgotten/workout-tracker (public)
+- 설정: **Settings → Pages → Source: Deploy from a branch → `main` / `(root)`**. 빌드 결과는
+  `main` 브랜치를 그대로 올린다(별도 빌드 단계·Actions 없음). 수정 사항은 `main`에 푸시하면 자동 반영된다.
 
 ```bash
-cd workout_tracker
-git init
-git add .
-git commit -m "feat: one-tap workout calendar"
-git branch -M main
-git remote add origin git@github.com:<USER>/<REPO>.git
-git push -u origin main
+git clone https://github.com/Dearly-Forgotten/workout-tracker.git
+cd workout-tracker
+# index.html · style.css · app.js 수정 후
+git commit -am "fix: ..." && git push
 ```
-
-GitHub 저장소 **Settings → Pages → Source: Deploy from a branch → main / (root)** 로 지정하면
-`https://<USER>.github.io/<REPO>/` 에서 바로 열린다. 저장소 생성·푸시는 이 작업에서 하지 않았다.
 
 ## 검증 결과 (2026-11-28)
 

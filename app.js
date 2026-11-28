@@ -31,7 +31,8 @@
 
   var PALETTE = ['#f472b6', '#facc15', '#38bdf8', '#a3e635', '#fb923c', '#c084fc', '#94a3b8'];
 
-  /* 벌크업 3분할 로테이션: 가슴·삼두 → 등·이두 → 하체·어깨 → (반복) */
+  /* 벌크업 3분할 로테이션: 가슴·삼두 → 등·이두 → 하체·어깨 → (반복)
+     복근·유산소는 보조 부위라 여기에 넣지 않는다 (다음 분할을 덮어쓰지 않도록) */
   var NEXT_MAP = {
     '가슴·삼두': '등·이두',
     '등·이두': '하체·어깨',
@@ -39,12 +40,11 @@
     '어깨': '하체',
     '하체': '가슴·삼두',
     '가슴': '등·이두',
-    '등': '등·이두',
+    '등': '하체·어깨',
     '가슴·이두': '등·이두',
     '등·삼두': '하체·어깨',
     '이두': '하체·어깨',
-    '삼두': '하체·어깨',
-    '유산소': '가슴·삼두'
+    '삼두': '하체·어깨'
   };
   var CYCLE = ['가슴·삼두', '등·이두', '하체·어깨'];
 
@@ -227,18 +227,29 @@
     return !!(rec && (rec.parts.length || rec.memo));
   }
 
+  /* 하루 기록 배열에서 뒤에서부터 훑어 '메인 분할'을 찾는다.
+     복근·유산소만 있으면 null → 보조 부위가 다음 분할을 덮어쓰지 않는다 */
+  function mappedPartOf(parts) {
+    if (!parts) return null;
+    for (var i = parts.length - 1; i >= 0; i--) {
+      if (NEXT_MAP[parts[i]]) return parts[i];
+    }
+    return null;
+  }
+
   function lastWorkoutBefore(k) {
     var keys = Object.keys(state.data.records).filter(function (x) { return x < k; }).sort();
     for (var i = keys.length - 1; i >= 0; i--) {
-      var wp = workoutPartsOf(keys[i]);
-      if (wp.length) return { date: keys[i], part: wp[wp.length - 1] };
+      var mapped = mappedPartOf(workoutPartsOf(keys[i]));
+      if (mapped) return { date: keys[i], part: mapped };
     }
     return null;
   }
 
   function nextPartFor(k) {
-    var own = workoutPartsOf(k);
-    if (own.length) return NEXT_MAP[own[own.length - 1]] || CYCLE[0];
+    var own = mappedPartOf(workoutPartsOf(k));
+    if (own) return NEXT_MAP[own];
+
     var last = lastWorkoutBefore(k);
     if (!last) return CYCLE[0];
     return NEXT_MAP[last.part] || CYCLE[0];

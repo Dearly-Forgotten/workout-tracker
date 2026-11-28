@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="원탭 운동">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2130"/>
+      <stop offset="1" stop-color="#080a10"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8a5c"/>
+      <stop offset="1" stop-color="#ff3b56"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <g stroke="url(#ink)" stroke-width="5.5" stroke-linecap="round" fill="none">
+    <path d="M13 24v16"/>
+    <path d="M51 24v16"/>
+    <path d="M21 19v26"/>
+    <path d="M43 19v26"/>
+    <path d="M21 32h22"/>
+  </g>
+</svg>

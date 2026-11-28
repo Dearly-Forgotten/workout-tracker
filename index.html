@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>원탭 운동 달력</title>
+<meta name="description" content="버튼 한 번으로 오늘 운동한 부위를 기록하는 초경량 운동 달력">
+<meta name="theme-color" content="#07090e">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="원탭운동">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="app">
+
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 9v6M20 9v6M7 7.5v9M17 7.5v9M7 12h10"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>원탭 운동</h1>
+        <p id="topSub">오늘</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="todayJump" type="button">오늘</button>
+  </header>
+
+  <section class="suggest" id="suggest" aria-live="polite">
+    <span class="suggest-ico" id="suggestIco" aria-hidden="true">→</span>
+    <div class="suggest-text">
+      <p class="suggest-title" id="suggestTitle">오늘은 가슴·삼두 어때?</p>
+      <p class="suggest-sub" id="suggestSub">아직 기록이 없어</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="panel-date-wrap">
+        <p class="panel-date" id="selDate">11월 28일 (토)</p>
+        <p class="panel-rel" id="selRel">오늘</p>
+      </div>
+      <button class="ghost" id="clearDay" type="button" hidden>이 날 지우기</button>
+    </div>
+
+    <div class="split-grid" id="splitGrid"></div>
+
+    <button class="more-btn" id="moreBtn" type="button" aria-expanded="false" aria-controls="extra">
+      + 다른 부위 · 메모
+    </button>
+
+    <div class="extra" id="extra" hidden>
+      <div class="chips" id="extraChips"></div>
+      <input class="memo" id="memoInput" type="text" maxlength="60"
+             placeholder="메모 (선택) · 예: 벤치 3세트 8회" enterkeyhint="done"
+             aria-label="메모">
+    </div>
+
+    <p class="status" id="status">아직 기록 없음</p>
+  </section>
+
+  <section class="cal">
+    <div class="cal-head">
+      <button class="nav" id="prevMonth" type="button" aria-label="이전 달">‹</button>
+      <h2 id="monthLabel">2026년 11월</h2>
+      <button class="nav" id="nextMonth" type="button" aria-label="다음 달">›</button>
+    </div>
+    <div class="weekdays" aria-hidden="true">
+      <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+    </div>
+    <div class="days" id="days"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="stats">
+    <div class="stat-row">
+      <div class="stat"><span class="stat-k">이번 주</span><span class="stat-v"><b id="statWeek">0</b><i>회</i></span></div>
+      <div class="stat"><span class="stat-k">이번 달</span><span class="stat-v"><b id="statMonth">0</b><i>일</i></span></div>
+      <div class="stat"><span class="stat-k">연속</span><span class="stat-v"><b id="statStreak">0</b><i>일</i></span></div>
+    </div>
+    <div class="part-stats" id="partStats"></div>
+  </section>
+
+  <footer class="tools">
+    <button class="tool" id="exportBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
+      JSON 내보내기
+    </button>
+    <button class="tool" id="importBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V5m0 0 4 4m-4-4L8 9M5 19h14"/></svg>
+      가져오기
+    </button>
+    <input id="importFile" type="file" accept=".json,application/json" hidden>
+  </footer>
+
+  <p class="foot-note">기기에만 저장돼 · 홈 화면에 추가하면 앱처럼 열려</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastMsg"></span>
+  <button class="toast-undo" id="toastUndo" type="button" hidden>되돌리기</button>
+</div>
+
+<noscript><p style="padding:24px;text-align:center">이 앱은 JavaScript가 필요해.</p></noscript>
+
+<script src="app.js"></script>
+</body>
+</html>
